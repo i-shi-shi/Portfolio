@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../common/reset.css"><!-- リセットcss -->
+    <link rel="stylesheet" href="../styles/style.css"><!-- メインcss -->
+    <!-- 以下3行がフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New&display=swap">
+    <title>about page</title>
+</head>
+
+
+
+
+<!-- トップへ戻るボタン -->
+<button class="back2TopButton">
+    <a href="#"><img src="../images/backToTop.png" alt="Topに戻るボタン"></a>
+</button>
+
+
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <section class="topSec" id="topArea">
+            <!-- ナビメニュー（PC用） -->
+            <nav class="topNavi">
+                <ul class="topNaviMenu">
+                    <li><a href="../index.html #">トップ</a></li>
+                    <li><a href="../index.html #aisatuArea">あいさつ</a></li>
+                    <li class="index.html dropdown">
+                        <a href="../index.html #potoArea">ポートフォリオ</a>
+                        <ul class="dropdown-list">
+                            <li><a href="../index.html #profArea">プロフィール</a></li>
+                            <li><a href="../index.html #seisakuArea">制作物</a></li>
+                            <li><a href="../index.htmlindex.html #sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../index.html #renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- ハンバーガーメニュー（SP用） -->
+            <button id="hamburgerBtn">☰</button>
+            <nav id="drawerNavi">
+                <button id="drawerCloseBtn">×</button> <!-- 閉じるボタン -->
+                <ul>
+                    <li><a href="#">トップ</a></li>
+                    <li><a href="../index.html #aisatuArea">あいさつ</a></li>
+                    <li class="drawerDropdown">
+                        <a href="../index.html #potoArea">ポートフォリオ</a>
+                        <ul class="drawerDropdown-list">
+                            <li><a href="../index.html #profile">プロフィール</a></li>
+                            <li><a href="../index.html #seisakuArea">制作物</a></li>
+                            <li><a href="../index.html #sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../index.html #renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- タイトル -->
+            <div class="titleContainer">
+                <h1 class="daimei">
+                    about　me
+                </h1>
+                <h2 class="daimeiSub">
+                    ～わたしについて～
+                </h2>
+                <!-- クリックで花が散る画像 -->
+                <div class="topImgCntainer"></div>
+                <img src="../images/kobana_9931.PNG" alt="クリックで花" class="topImg" id="topImg">
+                <span class="topImgText" id="topImgTextAria">click me*</span>
+            </div>
+        </section>
+        <!-- 上の葉透過画像 -->
+        <!-- <img src="images/ueHa.png" alt="上の葉画像" class="leafPhoto"> -->
+    </header>
+
+
+
+
+
+    <main>
+        <section class="aboutSec section" id="aboutArea">
+            <div class="abautoContainer">
+                <p class="sukiSyousai">
+                    ここまでお読みくださりありがとうございます<br>
+                    <br> 
+                    <br>                   
+                    お疲れではないですか？<br>
+                    <br>
+                    もしよろしければ、一度遠くを見て　ゆっくりと深呼吸をして背伸びをぐうぅ。。。<br>
+                    <br>
+                    <br>
+                    少しでも体が軽くなれていたらいいな<br>
+                    見てくださるあなたの疲れが少しでも取れますように<br>
+                </p>
+                <p class="sukiSyousai"></p>
+                    また続けさせていただきますが<br>
+                    もし余力がおありでしたらお付き合いいただけたら光栄です<br>
+                </p> 
+                <p class="sukiSyousai">
+                    では本題のわたしについてもう少し書かせていただきますね <br> 
+                    <br>
+                    好きなものなども書いたのでなんとなくは伝わっているかもしれませんが改めて<br>
+                    <br>
+                    基本的に穏やかで温かい雰囲気や楽しいことが好きです<br>
+                    水泳は幼少期から５年ほど通っていてバタフライまではできます<br>
+                    (ただバタフライだけどうしても下手でまるで溺れているようです)<br>
+                    <br>
+                    絵を描くことも得意です<br>
+                    普段から食事は自炊でたくさん作り栄養たっぷり摂取しています<br>
+                    体育会系な部分もあるので、ガッツもある方だとは思います<br>
+                    ただ、頑張りすぎてしまう節があったので、いまは体を大切にしながら目の前の自分のできることをしていけたらと心がけています<br>                   
+                    </p>
+                    <p class="sukiSyousai">
+                    こんな感じでなんとなくお伝えできたでしょうか…？<br>
+                    <br>
+                    長々とここまでお付き合いいただき、本当にありがとうございました<br>
+                    この先に製作品のページがございますので、ぜひお目通りいただけたらうれしいです<br>
+                    </p>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- フッター -->
+    <footer class="ffJosefin">
+        <p><small>© 2025 Mai's page* </small></p>
+    </footer>
+
+    <script src="../common/script.js"></script>
+    <script src="../scripts/script.js" defer></script>
+</body>
+
+</html>

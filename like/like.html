@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../common/reset.css"><!-- リセットcss -->
+    <link rel="stylesheet" href="../styles/style.css"><!-- メインcss -->
+    <!-- 以下3行がフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New&display=swap">
+    <title>like page</title>
+</head>
+
+
+
+
+<!-- トップへ戻るボタン -->
+<button class="back2TopButton">
+    <a href="#"><img src="../images/backToTop.png" alt="Topに戻るボタン"></a>
+</button>
+
+
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <section class="topSec" id="topArea">
+            <!-- ナビメニュー（PC用） -->
+            <nav class="topNavi">
+                <ul class="topNaviMenu">
+                    <li><a href="../index.html #">トップ</a></li>
+                    <li><a href="../index.html #aisatuArea">あいさつ</a></li>
+                    <li class="index.html dropdown">
+                        <a href="../index.html #potoArea">ポートフォリオ</a>
+                        <ul class="dropdown-list">
+                            <li><a href="../index.html #profArea">プロフィール</a></li>
+                            <li><a href="../index.html #seisakuArea">制作物</a></li>
+                            <li><a href="../index.htmlindex.html #sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../index.html #renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- ハンバーガーメニュー（SP用） -->
+            <button id="hamburgerBtn">☰</button>
+            <nav id="drawerNavi">
+                <button id="drawerCloseBtn">×</button> <!-- 閉じるボタン -->
+                <ul>
+                    <li><a href="#">トップ</a></li>
+                    <li><a href="../index.html #aisatuArea">あいさつ</a></li>
+                    <li class="drawerDropdown">
+                        <a href="../index.html #potoArea">ポートフォリオ</a>
+                        <ul class="drawerDropdown-list">
+                            <li><a href="../index.html #profile">プロフィール</a></li>
+                            <li><a href="../index.html #seisakuArea">制作物</a></li>
+                            <li><a href="../index.html #sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="../index.html #renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- タイトル -->
+            <div class="titleContainer">
+                <h1 class="daimei">
+                    like
+                </h1>
+                <h2 class="daimeiSub">
+                    ～好きなもの～
+                </h2>
+                <!-- クリックで花が散る画像 -->
+                <div class="topImgCntainer"></div>
+                <img src="../images/kobana_9931.PNG" alt="クリックで花" class="topImg" id="topImg">
+                <span class="topImgText" id="topImgTextAria">click me*</span>
+            </div>
+        </section>
+        <!-- 上の葉透過画像 -->
+        <!-- <img src="images/ueHa.png" alt="上の葉画像" class="leafPhoto"> -->
+    </header>
+
+
+
+
+
+    <main>
+        <section class="aboutSec section" id="aboutArea">
+            <div class="abautoContainer">
+                <p class="sukiSyousai">
+                    人との穏やかなふれあいが好きです
+                </p>
+                <h2 class="sukiKoumoku">食べること</h2>
+                <p class="sukiSyousai">
+                    何よりも食べることが好きでしあわせに感じます。<br>
+                    とくにはお肉や甘いもの、体にいいものが好きです。<br>
+                    好き嫌いはありません。
+                </p>
+                <h2 class="sukiKoumoku">動物や自然</h2>
+                <p class="sukiSyousai">
+                    犬を飼っていたこともあり、普段から犬や猫などのかわいい動画を見て癒されています。かわいい動物から強面な動物や爬虫類まで、虫以外でしたらだいだい触ることができます。<br>
+                    自然の中でのんびりすることも好きです。
+                </p>
+                <h2 class="sukiKoumoku">アニメやドラマ、映画鑑賞</h2>
+                <p class="sukiSyousai">
+                    アニメは毎期始まる前には必ずチェックしています。<br>
+                    いろいろなジャンルを見ているので興味のある方はぜひお話ししてください。<br>
+                </p>
+                <h2 class="sukiKoumoku">歌うことや音楽にふれること</h2>
+                <p class="sukiSyousai">
+                    声は小さめですが歌うことが好きです。<br>
+                    ピアノは幼少期から２０歳ほどまで弾いていました。アコーディオンやギター、ベースなどもチャレンジしたこともあります。<br>
+                    音楽もいろいろなジャンルをその時々に合わせて聞いています。
+                </p>
+                <h2 class="sukiKoumoku">実は・・・</h2>
+                    最近はベランダ菜園をはじめました。
+                    物作りも好きなのでDIYも好きな方だと思います。
+                    また、車の修理もよく調べてからできることはチャレンジしています。
+                </p>
+            </div>
+
+
+
+
+        </section>
+    </main>
+
+
+    <!-- フッター -->
+    <footer class="ffJosefin">
+        <p><small>© 2025 Mai's page* </small></p>
+    </footer>
+
+    <script src="../common/script.js"></script>
+    <script src="../scripts/script.js" defer></script>
+</body>
+
+</html>

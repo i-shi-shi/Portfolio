@@ -1,0 +1,1067 @@
+@charset "utf-8";
+
+body {
+    font-family: sans-serif;
+    font-size: 18px;
+    color: #2c2c2c;
+    /* background-color: #c1c9b6; */
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    background-image: url('../images/tamaboke.jpg'); /* ■全体パララックス背景 */
+    background-size: cover;                 /* ■背景を画面いっぱいに */
+    background-attachment: fixed;          /* ■スクロールに応じてゆっくり動く（パララックス風） */
+    background-position: center top;        /* ■初期位置を中央上に */
+}
+
+/* ●=パソコン　　■=スマホ */
+
+
+
+
+
+
+
+/* トップへ戻るボタンをヘッダーにださせない */
+header {
+    position: relative;
+    z-index: 100;
+}
+
+
+/* ------------------------- 
+● ヘッダ                 
+　------------------------- */
+.topSec {
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto 100px;
+    position: relative;/* ★重ねるために relative */
+    overflow: hidden;/* ★はみ出る花用に hidden */
+    display: flex;
+    transition: background-color 0.5s;
+    /* background-color: #c1c9b6; */
+}
+
+/* ＰＣ用ナビメニュー */
+.topNavi {
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    font-size: 22px;
+    height: 40px;
+    margin: 8% auto 0;
+}
+
+.topNaviMenu {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topNaviMenu li {
+    margin: 0 15px;
+    position: relative;
+}
+
+.topNaviMenu a {
+    text-decoration: none;
+    color: #000;
+}
+
+.topNaviMenu li a {/* 文字ふんわり */
+    position: relative; /* 擬似要素用に位置を相対化 */
+    z-index: 1;         /* 文字より背面に置くため */
+}
+
+.topNaviMenu li a::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;  /* 文字より少し大きく */
+    height: 100%; 
+    background: rgba(255,255,255,0.6); /* ふんわり白 */
+    border-radius: 50%; /* 丸くして雲っぽく */
+    filter: blur(8px);  /* ぼかしてふわっと感 */
+    z-index: -1;        /* 文字より後ろに */
+}
+
+.topNaviMenu li a {/* hoverで浮く＋背景ふんわり白 */
+    display: inline-block; /* transformを効かせるため */
+    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    border-radius: 6px; /* 文字周りを柔らかく */
+}
+
+.topNaviMenu li a:hover {
+    transform: translateY(-3px); /* ふわっと浮く */
+    color: #fff; 
+}
+
+/* ドロップダウン */
+.dropdown-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -10%;
+    /* left: 0; */
+    list-style: none;
+    /* padding: 4px 0;       ふわっと感のため少し余白 */
+    margin: 0;
+    border-radius: 50%;   /* 角を丸く */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 軽い影で浮き上がる */
+    backdrop-filter: blur(2px); /* 背景を少しぼかす */
+    z-index: 5; 
+    box-shadow: none;                      /* 影を消して浮きを軽減 */
+    width: max-content;                    /* 文字幅に合わせる */
+}
+
+.dropdown:hover .dropdown-list {
+    display: block;
+    padding: 6px 12px;                     /* 左右余白を明示して折り返し防止 */
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;                    /* 文字を折り返さず1行で表示 */
+    font-size: 15px;
+}
+
+.dropdown-list li a {
+    display: block;
+    padding: 6px 18px;
+    color: #000;
+    text-decoration: none;
+}
+
+/* 題名 */
+.titleContainer{
+    width: 372px;
+    height: 70px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.daimei {
+    height: 70px;
+    font-size: 50px;
+    font-weight: bold;
+}
+
+.daimeiSub {
+    font-size: 20px;
+    position: relative; /* 親を基準にする */
+    display: inline-block; /* タイトルに沿って配置できるように */
+}
+
+/* クリック用花画像 */
+.topImg {
+    width: 70px;
+    cursor: pointer;
+    position: absolute; /* 題名に沿って配置 */
+    left: 100%;         /* タイトルの右側 */
+    top: 100%;          
+    transform: translateY(-50%); /* 縦を中央に揃える */
+    /* cursor: pointer; */
+    z-index: 5;         /* 他の要素より前面に */
+    transition: transform 0.3s ease; /* スムーズな動き */
+}
+
+.topImg.animate {/* topImgのクリック揺れアニメーション  */
+    animation: shake1 3s; /* 揺れ時間 */
+}
+
+#topImg:hover {/* hoverで軽く浮く自然な動き */
+    /* transform: translateY(-5px) rotate(-1deg); 軽く浮かせつつ少し傾ける */
+    transform: translateY(calc(-50% - 5px)) rotate(-1deg); /* ▲基準の縦中央位置(-50%)から上に5px浮くように修正 */
+    transition: transform 0.3s ease;
+}
+
+@keyframes shake1 {
+    0% { transform: translateY(-50%) translateX(0px) rotate(0deg); }   /* ▲縦中央位置を維持するため -50% を追加 */
+    25% { transform: translateY(-50%) translateX(-5px) rotate(-5deg); } /* ▲縦中央位置を維持 */
+    50% { transform: translateY(-50%) translateX(5px) rotate(5deg); }   /* ▲縦中央位置を維持 */
+    75% { transform: translateY(-50%) translateX(-5px) rotate(-5deg); } /* ▲縦中央位置を維持 */
+    100% { transform: translateY(-50%) translateX(0px) rotate(0deg); }  /* ▲縦中央位置を維持 */
+}
+
+.petal {/* クリックで花を散らす */
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: floatOut 3s ease-out forwards;
+}
+
+@keyframes floatOut {
+    0% {
+        transform: scale(0.5) translate(0,0) rotate(0deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.2) translate(var(--x), var(--y)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.topImgText {/* topImg右側に「クリックして」文字を表示 */
+    position: absolute;       /* topImgに対して絶対配置 */
+    left: 113%;               /* 右側に配置 */
+    top: 108%;                 /* 縦中央 */
+    transform: translate(10px, -50%); /* 右に少しずらして縦中央 */
+    font-size: 15px;
+    color: #555555;           /* 落ち着いたグレー */
+    pointer-events: none;     /* クリックを邪魔しない */
+    z-index: 130; 
+}
+
+
+/* 左側透過画像 */
+.leftPhoto {
+    position: absolute; /* ★背景色の上に重ねる */
+    left: -50px;
+    top: 3px;    
+    height: 100%;
+    z-index: 120;/* ★花画像の下 */
+    object-fit: cover;
+    pointer-events: none; /* ★クリック無効化 */
+    width: 375px;
+}
+
+
+
+
+
+
+
+
+
+/* メイン */
+
+/* ------------------------- 
+●   共通部分     
+　------------------------- */
+.section {
+    width: 90%;
+    height: 100vh;
+    margin: 0 auto 100px;
+    display: flex;
+    justify-content: center;
+    background-color: #fbfaf7;
+}
+
+.midasi {
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    padding: 70px 0 60px;
+}
+
+/* トップに戻るボタン*/
+.back2TopButton {
+    /* display: block; */
+    position: fixed;
+    bottom: 20px;  /* 画面下から20px */
+    /* transform: translateY(-50%); 高さ半分分上にずらす */
+    right: 20px; /* 画面右端から20px */
+    z-index: 50; /* ヘッダーより低く */
+    cursor: pointer;
+}
+
+.back2TopButton img {
+    width: 50px;
+    height: 50px;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.back2TopButton:hover img {
+  opacity: 1; /* ホバー時に少し目立たせる */
+}
+
+
+
+
+
+
+/* ------------------------- 
+●   あいさつsection      
+　------------------------- */
+.aisatubun {
+    width: 710px;
+    height: 420px;
+    text-align: center;
+    line-height: 30px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative; /* 擬似要素を重ねるために必要 */
+    z-index: 1;
+}
+
+.aisatubun::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%;
+    height: 110%;
+    background: rgba(180, 220, 200, 0.4); /* くすんだパステルグリーン */
+    border-radius: 20px; /* 四角の角を丸めてやさしい印象に */
+    filter: blur(12px); /* ぼかしてふわっと */
+    z-index: -1; /* 中身の文字より後ろへ */
+}
+
+
+
+
+
+
+/* ------------------------- 
+●   ポトフォーリオsection      
+　------------------------- */
+.potoWrap {
+    width: 710px;
+    height: 420px;
+    border: 3px solid #E0E0E0;
+    margin: 0 auto;
+    position: relative;
+    padding: 30px 30px;
+    line-height: 30px;
+    background-color: #fbfaf7;
+    border-radius: 40px;
+}
+
+.potokomeSec {
+    padding: 0 50px;
+}
+
+/* ハム画像 */
+.imageContainer img {
+    display: block;
+    width: 60%; 
+    height: auto;
+    margin: 5px 30px;
+    object-fit: cover; /* 中央を切り取りつつ丸く */
+    border-radius: 30%; 
+    position: relative;  /* z-index: 1;を追加推奨（重なり順が明確になる） */
+}
+
+/* 種 */
+/* ★表示されない、後で確認 */
+.imageContainer img.taneImg { /* containerの影響を受けるので強くして優先度上げ*/
+    width: 50px;
+    height: auto;
+    cursor: pointer;
+    position: absolute; /* ハムのところへ配置 */
+    left: 50%;  
+    top: 50%;          
+    transform: translate(-50%, -50%) scale(0); /* 中央に配置 + 初期は縮小で非表示 */
+    z-index: 5;     
+    transition: transform 0.6s ease, opacity 0.6s ease; /* アニメーション用に調整 */
+    opacity: 0;         /* 初期は透明 */
+}
+
+/* welcomeの文字 */
+.imageContainer {
+    position: relative;
+    display: inline-block; /* サイズに合わせたい場合 */
+    width: 500px;
+    height: 220px;
+    /* margin-top: -10px; */
+    overflow: visible; /* 種がはみ出しても見えるように */
+}
+
+.arcText {
+    position: absolute;
+    top: 20px;       /* 画像の上に重ねる */
+    left: 30px;
+    width: 60%;
+    height: 60%;
+    pointer-events: none; /* クリックを画像に通す */
+}
+
+/*はむ太の挨拶  */
+.potohamuSec {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    position: absolute;
+    top: 10%;/*30px;*/
+    left: 400px;
+    width: 230px;
+    font-size: 17px;
+}
+
+/* portfolio内のナビ */
+.sentaku { 
+    position: absolute;
+    top: 270px;
+    right: 430px;
+}
+
+.sentaku li a {         /* liのうしろにほわっとcolor */
+    position: relative; /* 擬似要素用に位置を相対化 */
+    z-index: 1;         /* 文字より背面に置くため */
+}
+
+.sentaku li a::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;  /* 文字より少し大きく */
+    height: 100%; 
+    background: rgba(180, 220, 200, 0.4); /* くすんだパステルグリーン */
+    border-radius: 50%; /* 丸くして雲っぽく */
+    filter: blur(8px);  /* ぼかしてふわっと感 */
+    z-index: -1;        /* 文字より後ろに */
+}
+
+.sentaku li a {/* hoverで浮く＋背景ふんわり白 */
+    display: inline-block; /* transformを効かせるため */
+    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    border-radius: 6px; /* 文字周りを柔らかく */
+}
+
+.sentaku li a:hover {
+    transform: translateY(-3px); /* ふわっと浮く */
+    color: #fff; 
+}
+
+
+
+
+
+/* クリック時に種がふわっと出る */
+/* ★出てこない、後で確認 */
+.taneImg.show {
+    transform: translate(-50%, -50%) scale(1); /* 中央位置を維持しつつ拡大 */
+    opacity: 1;
+    pointer-events: auto; /* これでクリック可能に */
+}
+
+/* ヒマワリ位置のホバーで出るSVGハート*/
+.heart {
+    display: none;                /* 初期は非表示 SVGハート用 */
+    position: absolute;           /* 画像の上に重ねる  */
+    left: 55%;                    /* お好みで微調整  */
+    top: 45%;                     /* お好みで微調整  */
+    z-index: 10;                  /* 前面に  */
+    pointer-events: none;         /* クリック不可  */
+}
+.heart.show {
+    display: block;               /* クラス追加で表示 SVGハート用 */
+    animation: fadeUp 0.6s ease;  /* ふわっと演出  */
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px);}
+    to   { opacity: 1; transform: translateY(-20px);}
+} /* ハートをふわっとアニメ表示（任意） */
+
+
+
+/* ふわっとハート改良版HTML,CSS,JavaScript
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ふわんと上品な♡、クリックで種</title>
+  <style>
+    .imageContainer {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      background: #fffbe7;
+      border-radius: 20px;
+    }
+    .taneImg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 60px;
+      height: 60px;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+    }
+    .taneImg.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .heart {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 80px;
+      height: 80px;
+      transform: translate(-50%, -120%);
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hover-area {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 80px;
+      height: 80px;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      cursor: pointer;
+      background: transparent;
+    }
+    .hover-area:hover ~ .heart {
+      opacity: 1;
+      animation: elegantFluffy 1.7s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    @keyframes elegantFluffy {
+      0%   { opacity: 0; transform: translate(-50%, 40px) scale(0.7);}
+      35%  { opacity: 0.5; transform: translate(-50%, -90%) scale(1.1);}
+      70%  { opacity: 1;   transform: translate(-50%, -125%) scale(1.04);}
+      100% { opacity: 1;   transform: translate(-50%, -120%) scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="imageContainer">
+    <div class="hover-area"></div>
+    <svg class="heart" viewBox="0 0 80 80">
+      <defs>
+        <!-- ふわふわグロー -->
+        <filter id="fluffy" x="-35%" y="-35%" width="170%" height="170%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+          <feFlood flood-color="#ffe6f3" flood-opacity="0.6" result="color"/>
+          <feComposite in="color" in2="blur" operator="in" result="fluffyGlow"/>
+          <feMerge>
+            <feMergeNode in="fluffyGlow"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- 上品で優しいピンクの塗りつぶし♡、ふちはふわふわグロー -->
+      <path
+        d="M40 72
+           C38 72, 13 56, 13 36
+           A13 13 0 0 1 34 25
+           A13 13 0 0 1 40 35
+           A13 13 0 0 1 46 25
+           A13 13 0 0 1 67 36
+           C67 56, 42 72, 40 72
+           Z"
+        fill="#f7b6d8"
+        filter="url(#fluffy)"
+        stroke="none"
+      />
+    </svg>
+    <img id="taneImg" class="taneImg" src="https://raw.githubusercontent.com/i-shi-shi/sample-images/main/tane.png" alt="ひまわりの種画像">
+  </div>
+  <script>
+    const hoverArea = document.querySelector('.hover-area');
+    const taneImg = document.getElementById('taneImg');
+
+    hoverArea.addEventListener('click', function() {
+      taneImg.classList.add('show');
+      hoverArea.style.pointerEvents = 'none';
+    });
+  </script>
+</body>
+</html>
+*/
+
+
+
+
+
+
+
+
+
+/* ------------------------- 
+●   プロフィールsection      
+　------------------------- */
+.linkList,.seisakuList{
+    display: flex;
+    flex-wrap: wrap;
+    width: 800px;
+    justify-content: space-around;/* 両端余白で半分の余白 */
+  }
+
+  .linkList li {
+    flex-basis: 47%;
+    margin-bottom: 20px;
+  }
+
+.linkList li a {
+    display: block;
+    background-color: #f5f5f5;
+}
+
+.haikeiAri { /* span部分 */
+    display: block;
+    padding: 12px 15px 5px;
+    background-color: #E0E0E0;
+}
+
+.linkList li a:hover {
+    filter: brightness(150%);
+}
+
+.profImg:hover {
+    filter: brightness(100%);
+}
+
+.linkList Img {
+    width: 376px;
+    height: 220px;
+    object-fit: cover;
+    object-position: left 65%;
+    filter: brightness(0.5);
+}
+
+
+
+
+
+
+/* ------------------------- 
+●  　好きなものsection      
+　------------------------- */
+.aboutSec {
+    width: 100%;
+    height: auto;
+}
+
+.abautoContainer {
+    width: 700px;
+    padding: 100px 0;
+    line-height: 24px
+}
+
+.sukiKoumoku {
+    font-size: 25px;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.sukiSyousai {
+    padding: 8px 0 70px;
+}
+
+
+
+/* ------------------------- 
+●   経歴section      
+　------------------------- */
+
+
+
+
+
+
+/* ------------------------- 
+●   わたしのことsection      
+　------------------------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------- 
+●   制作物section      
+　------------------------- */
+.seiskuSec {
+    background-color: #979494;
+}
+
+.haikeiKesu { /* span上部分 */
+    display: block;
+    padding: 17px 0;
+    background-color: #979494;
+    text-align: center;
+    position: relative; /* もじふんわりのため擬似要素用に位置を相対化 */
+    z-index: 0;         /* 文字より背面に置くため */ 
+    color: #636262;  
+}
+
+.haikeiKesu::before {
+    content: "";
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;  
+    height: 50%; 
+    background: rgba(255,255,255,0.6); /* ふんわり白 */
+    border-radius: 5%; 
+    filter: blur(8px);  /* ぼかしてふわっと感 */
+    z-index: -1;        /* 文字より後ろに */
+}
+
+.seisakuList {
+    justify-content: space-between;
+}
+
+.seisakuList Img {
+    width: 385px;
+    height: auto;
+    object-fit: cover;
+    object-position: left 65%;
+    filter: drop-shadow(3px 4px 9px #f5f5f5);
+    transition: 1s;
+    border-radius: 12px;
+    display: block;
+    margin: 5px 0 5px 8px;
+}
+
+.maeDeru:hover  {
+    transform: scale(1.1);
+    /* z-index: 5; */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.setumei li a:hover {
+    filter: brightness();
+}
+
+.bunsyo { /* span下部分 */
+    display: inline-block;
+    width: 375px;
+    padding: 30px 0 0 20px;
+    font-size: 15px;
+    text-align: justify;
+}
+
+
+/* ------------------------- 
+●   スキルsection      
+　------------------------- */
+.skillSc {
+    background-color: #f2f9ee;
+}
+
+.skillWrap {
+    position: relative;
+    border: 3px solid #e0e0e0;
+    border-radius: 50px;
+    padding: 20px;
+}
+
+.skillBusyo {
+    display: inline-block;
+    list-style-type: circle;
+    position: absolute;
+    top: 95px;
+    left: 443px;
+    font-size: 20px;
+    font-family: monospace;
+}
+
+.skillWrap img {
+    width: 290px;
+    border-radius: 150px;
+    margin: 0px 326px 0 0;
+}
+
+
+
+
+
+/* ------------------------- 
+●   連絡section      
+　------------------------- */
+.renrakuWrap {
+    position: relative;
+    z-index: 1;
+}
+
+.contactForm { 
+    width: 710px;
+    height: 400px;
+}
+
+.contactForm::before {
+    content: "";
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%;
+    height: 65%;
+    background: rgba(180, 220, 200, 0.4); /* くすんだパステルグリーン */
+    border-radius: 20px; /* 四角の角を丸めてやさしい印象に */
+    filter: blur(12px); /* ぼかしてふわっと */
+    z-index: -1; /* 中身の文字より後ろへ */
+}
+
+.container {
+    height: 400px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.hidariContainer {
+    width: 340px;
+    margin-top: 50px;
+}
+
+.migiContainer {
+    width: 340px;
+    margin-top: 50px;
+}
+
+.hidari {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.migi {
+   border: none;
+}
+
+textarea {
+  width: 100%;
+  height: 208px;
+  resize: none; 
+    /* ↓ 日本語入力優先モード */
+  ime-mode: active; /* ※一部ブラウザ向け */
+}
+
+.submitBtn {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.renrakuSec img {
+    width: 40px;
+    position: absolute;
+    top: -20px;
+    right: 293px;
+}
+
+/* 入力欄の共通スタイル（サイズ固定・枠なし） */
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    border: none; 
+    background-color: #ffffff;
+    transition: background-color 0.3s ease; /* ← 色のみ変化 */
+    padding: 10px 8px ;/* 入力フォームの前の空白 */
+    border-radius: 10px;
+}
+
+button[type="submit"]{
+    width: auto;
+    margin: -20px;
+    padding: 10px 8px ;
+    border-radius: 10px;
+}
+
+input[type="text"]:focus,/* フォーカス時：色のみ変化 */
+input[type="email"]:focus,
+textarea:focus {
+    background-color: #f0f8ff; /* ← 追加：フォーカス時の背景色 */
+    outline: none; /* ← 追加：青いデフォルト枠を除去 */
+}
+
+input[type="text"]:focus:invalid,/* バリデーションエラー表示（フォーカス時のみ） */
+input[type="email"]:focus:invalid,
+textarea:invalid {
+    background-color: #ffe6e6; /* ← エラー時：薄い赤背景 */
+}
+
+.submitBtn .submitButton:hover {/* ホバー時に背景色を変更 */
+  background-color: gray; 
+}
+
+
+
+
+
+
+.topNaviMenu li a {/* 文字ふんわり */
+    position: relative; /* 擬似要素用に位置を相対化 */
+    z-index: 1;         /* 文字より背面に置くため */
+}
+
+.topNaviMenu li a::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;  /* 文字より少し大きく */
+    height: 100%; 
+    background: rgba(255,255,255,0.6); /* ふんわり白 */
+    border-radius: 50%; /* 丸くして雲っぽく */
+    filter: blur(8px);  /* ぼかしてふわっと感 */
+    z-index: -1;        /* 文字より後ろに */
+}
+
+.topNaviMenu li a {/* hoverで浮く＋背景ふんわり白 */
+    display: inline-block; /* transformを効かせるため */
+    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    border-radius: 6px; /* 文字周りを柔らかく */
+}
+
+.topNaviMenu li a:hover {
+    transform: translateY(-3px); /* ふわっと浮く */
+    color: #fff; 
+}
+
+
+
+
+
+
+
+
+/* ------------------------- 
+●   フッターsection      
+　------------------------- */
+footer {
+  position: relative;
+  height: 62px;
+  background-color: #333;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 24px 0 24px 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------- 
+■　　レスポンシブ      
+　------------------------- */
+@media screen and (max-width: 768px) {
+    .topNavi {
+        display: none;
+    }
+    #hamburgerBtn {
+        display: block;
+    }
+}
+/* ↑途中の為ここから下がPCに反映されないように括弧閉じ */
+
+/* ------------------------- 
+■  ＳＰ用ハンバーガーメニュー    
+　------------------------- */
+    #hamburgerBtn {
+        display: none; /* PCは非表示 */
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 15;
+        font-size: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    #drawerNavi {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 70%;
+        height: 100%;
+        background: #fff;
+        padding: 50px 20px;
+        box-shadow: -3px 0 6px rgba(0,0,0,0.2);
+        z-index: 14;
+    }
+
+    .drawerDropdown-list {/* ドロップダウン（ハンバーガー） */
+        display: none;
+        list-style: none;
+        padding-left: 15px;
+    }
+
+    .drawerDropdown:hover .drawerDropdown-list {
+        display: block;
+    }
+
+    #hamburgerBtn { /* ハンバーガー用ボタン */
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 6; /* ナビより前 */
+    cursor: pointer;
+    }
+
+
+    #drawerNavi { /* ドロワーナビ */
+    position: fixed;
+    top: 0;
+    right: -100%; /* 初期は画面外 */
+    width: 250px; /* 必要に応じ調整 */
+    height: 100%;
+    background-color: #fff; /* 白背景 */
+    z-index: 10;
+    transition: right 0.3s ease;
+    }
+
+    #drawerNavi.open {  /* ドロワーナビ表示中 */
+    right: 0;
+    }
+
+    #drawerNavi ul {   /* ドロワーナビのリスト */
+    list-style: none;
+    padding: 0;
+    margin: 60px 0 0 0; /* 上余白は必要に応じ調整 */
+    }
+
+    #drawerNavi li {
+    padding: 10px 20px; /* 余白は必要に応じ調整 */
+    }
+
+    .drawerDropdown-list {
+    display: none; /* 初期は閉じる */
+    }
+
+    .drawerDropdown.open .drawerDropdown-list {
+    display: block;
+    }
+    /* 必要に応じ、スクロール防止や背景透過はJSで制御可能 */
+
+
+
+
+/* やること 
+・クリック時の小花、濃くしたい
+・likeページからなぜかスキルにだけ飛べない
+・JavaScriptは共有部分commonにしたいがうまくできない
+・各ページのフォルダに作るとHTML以外反映されない
+・プロフで飛ぶページ、背景全体に対してトップと同じように反映させたい
+・送信ボタンをおしゃれに 
+
+・プロフ内のナビも各ページで出るようにする
+・ヒマワリの種
+・ふわっとハート
+・HPもハンバーグつけるか、1ページずつ移動できるボタンを下部に配置してtopへbボタンを上部へ配置する
+・レスポンシブ
+・隠れおみくじ
+・最後に英語と中国語バージョンにしたい*/

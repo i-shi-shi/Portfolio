@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="common/reset.css"><!-- リセットcss -->
+    <link rel="stylesheet" href="styles/style.css"><!-- メインcss -->
+    <!-- 以下3行がフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New&display=swap">
+    <title>Mai's Portfolio</title>
+</head>
+
+
+
+
+<!-- トップへ戻るボタン -->
+<button class="back2TopButton">
+    <a href="#"><img src="images/backToTop.png" alt="Topに戻るボタン"></a>
+</button>
+
+
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <section class="topSec" id="topArea">
+            <!-- ナビメニュー（PC用） -->
+            <nav class="topNavi">
+                <ul class="topNaviMenu">
+                    <li><a href="#">トップ</a></li>
+                    <li><a href="#aisatuArea">あいさつ</a></li>
+                    <li class="dropdown">
+                        <a href="#potoArea">ポートフォリオ</a>
+                        <ul class="dropdown-list">
+                            <li><a href="#profArea">プロフィール</a></li>
+                            <li><a href="#seisakuArea">制作物</a></li>
+                            <li><a href="#sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- ハンバーガーメニュー（SP用） -->
+            <button id="hamburgerBtn">☰</button>
+            <nav id="drawerNavi">
+                <button id="drawerCloseBtn">×</button> <!-- 閉じるボタン -->
+                <ul>
+                    <li><a href="#">トップ</a></li>
+                    <li><a href="#aisatuArea">あいさつ</a></li>
+                    <li class="drawerDropdown">
+                        <a href="#potoArea">ポートフォリオ</a>
+                        <ul class="drawerDropdown-list">
+                            <li><a href="#profile">プロフィール</a></li>
+                            <li><a href="#seisakuArea">制作物</a></li>
+                            <li><a href="#sukiruArea">スキル</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#renrakuArea">連絡先</a></li>
+                    <li><a href="#" id="langSwitch">English</a></li><!-- 後で翻訳機能をJSで付ける用 -->
+                </ul>
+            </nav>
+            <!-- タイトル -->
+            <div class="titleContainer">
+                <h1 class="daimei">
+                    mai's page
+                </h1>
+                <h5 class="daimeiSub">
+                    We truly appreciate your visit. Welcome
+                </h5>
+                <!-- クリックで花が散る画像 -->
+                <div class="topImgCntainer"></div>
+                <img src="images/kobana_9931.PNG" alt="クリックで花" class="topImg" id="topImg">
+                <span class="topImgText" id="topImgTextAria">click me*</span>
+            </div>
+        </section>
+        <!-- 左側透過画像 -->
+        <img src="images/toukaPink.PNG" alt="左側画像" class="leftPhoto">
+    </header>
+
+
+
+
+
+
+    <main>
+        <!-- あいさつsection -->
+        <section class="aisatuSec section" id="aisatuArea">
+            <div class="innerWrap">
+                <h2 class="midasi">あいさつ</h2>
+                <p class="aisatubun">
+                    このたびは、貴重なお時間の中<br>
+                    mai's pageにお越しいただきありがとうございます<br>
+                    <br>
+                    ここまで来てくださったあなたに<br>
+                    感謝の気持ちをこめて<br>
+                    <br>
+                    ほんのり楽しい気持ちになっていただけるものを少し潜ませてみました<br>
+                    <!-- ３つ見つけられるかな？ -->
+                    もし宜しければふぅっと一息ついていかれてください<br>
+                </p>
+            </div>
+        </section>
+
+
+
+
+        <!-- ポトフォーリオsection -->
+        <section class="potoSec section" id="potoArea">
+            <div class="innerWrap">
+                <h2 class="midasi">Portfolio</h2>
+                <div class="potoWrap">
+                    <div class="imageContainer">
+                        <img src="images/hamuBokasi.jpg" alt="ハムスター" class="hamuImg">
+                        <img src="images/tane.png" alt="クリックで動く種" class="taneImg" id="taneImg">
+                        <span class="heart" style="display:none;">
+                            <svg width="32" height="32" viewBox="0 0 32 32">
+                                <path d="M16 29s-13-7.4-13-17A7 7 0 0 1 16 6a7 7 0 0 1 13 6c0 9.6-13 17-13 17z"
+                                    fill="red" />
+                            </svg>
+                        </span>
+                        <!-- SVGでアーチ状文字 -->
+                        <svg class="arcText" width="500" height="200" viewBox="0 0 500 200">
+                            <path id="arcPath" d="M50,150 A200,100 0 0,1 450,150" fill="transparent" />
+                            <text font-size="48" fill="white" font-weight="bold">
+                                <textPath href="#arcPath" startOffset="50%" text-anchor="middle">
+                                    Welcom
+                                </textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <p class=" potohamuSec">
+                        はじめまして『はむ太』です<br>
+                        ここから先はmaiのポトフォーリオらしいよ。<br>
+                        制作物もふくめて、いろいろ知って貰えたらと思ってまとめたんだって。（どうやら意外なことも書いてあるみたい）<br>
+                        <br>
+                        あとね、どこかにラッキースペースが隠れているみたいだよ。いっしょに探しに行ってもいい？<br>
+                    </p>
+                    <div class="sentaku">
+                        <li><a href="#profArea">プロフィール</a></li>
+                        <li><a href="#seisakuArea">制作物</a></li>
+                        <li><a href="#sukiruArea">スキル</a></li>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+        <!-- プロフィールsection -->
+        <section class="profSec section" id="profArea">
+            <div class="innerWrap">
+                <h2 class="midasi">Profile</h2>
+                <ul class="linkList">
+                    <li>
+                        <a href="like/like.html">
+                            <img src="images/heartSuna.jpg" alt="">
+                            <span class="haikeiAri">like</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="history/history.html">
+                            <img src="images/jobPasoHito.jpg" alt="">
+                            <span class="haikeiAri">my history</span>
+                        </a>
+                    </li>
+                    <li>
+                        <img src="images/prof.JPG" alt="プロフ画" class="profImg">
+                    </li>
+                    <li>
+                        <a href="about/about.html">
+                            <img src="images/kabeShiba.webp" alt="">
+                            <span class="haikeiAri">about me</span>
+                        </a>
+                    </li>                   
+                </ul>
+            </div>
+        </section>
+
+
+
+
+
+
+        <!-- 制作物section -->
+        <section class="seiskuSec section" id="seisakuArea">
+            <div class="innerWrap seisakuWrap">
+                <h2 class="midasi">My Works</h2>
+                <ul class="seisakuList">
+                    <li>
+                        <a href="DesignHouseRenovations_mai/index.html">
+                            <span class="haikeiKesu">ハウスメーカーのサイト(個人演習)</span>
+                            <img src="images/DesignHouseRenovations.png" class="maeDeru">
+                            <span class="bunsyo">
+                                制作時間：約９０時間<br>
+                                HTMLとCSSでの作成<br>
+                                デザインカンプを元に初めての制作<br>
+                                <br>
+                                習っていない技法が沢山必要でしたのでネットやAIを利用しながら作成をしてみました。<br>
+                                構成の作り方がまだ曖昧だったので調整や▶の作成やお問い合わせの幅などに時間を費やしていました。
+                                最後には経験として装飾をいくつか加えてみました。<br>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="taiwanRyokouGuide_mai/index.html">
+                            <span class="haikeiKesu">台湾旅行ガイド(グループ演習)</span>
+                            <img src="images/taiwanRyokouAnnai.png" class="maeDeru">
+                            <span class="bunsyo">
+                                制作時間：約５０時間<br>
+                                初めてのグループ演習(４人)<br>
+                                各１ページずつ、共有部分は担当分けをして制作<br>
+                                <br>
+                                私はローディング画面と台南の担当です。<br>
+                                ローディングはデザインカンプにあった数値を見ながらカクカクした動きに近づくように心がけました。<br>
+                                全体の構図や動きをよく見るようにしたところレスポンシブにしても崩れが少ない形にできました。<br>
+                                後半の時間はチェックを丁寧にチームで行っておりました。
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+
+
+
+
+
+        <!-- スキルsection -->
+        <section class="skillSec section" id="sukiruArea">
+            <div class="innerWrap ">
+                <h2 class="midasi">Skill</h2>
+                <div class="skillWrap">
+                    <img src="images/jobGold.JPG">
+                    <ul class="skillBusyo">
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+
+
+        <!-- 連絡section -->
+        <section class=" renrakuSec section" id="renrakuArea">
+            <!-- <img src="images/kakoiHa.png" alt="背景画" class="haikeiImg"> -->
+            <div class="innerWrap renrakuWrap">
+                <h2 class="midasi">RSVP</h2>
+                <form class="contactForm" action="" method="">
+                    <div class="container">
+                        <div class="hidariContainer">
+                            <p class="hidari">お名前</p>
+                            <div class="migi">
+                                <input type="text" name="userName" placeholder="">
+                            </div>
+
+                            <p class="hidari">メールアドレス</p>
+                            <div class="migi">
+                                <input type="email" name="user_mail" placeholder="sample@gmail.com">
+                            </div>
+
+                            <p class="hidari">メールアドレス(ご確認用)</p>
+                            <div class="migi">
+                                <input type="email" name="user_mail_confirm" required>
+                            </div>
+                        </div>
+                        <div class="migiContainer">
+                            <p class="hidari topAlign">お問い合わせ内容</p>
+                            <div class="migi">
+                                <textarea name="message" lang="ja" placeholder="ご自由にご記入ください"></textarea>
+                                <!-- lang属性追加：日本語IME優先表示用 -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="submitBtn">
+                        <button type="submit" class="submitButton">
+                            <!-- type → ブラウザに「何をするボタンか」を伝える-->
+                            <!-- class → CSSで「どんな見た目にするか」を指定するために使う -->
+                            送信<img src="images/kobana_9931.PNG" alt="">
+                        </button>
+                        <!-- <input type="submit" value="入力内容を確認する"> -->
+
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- フッター -->
+    <footer class="ffJosefin">
+        <p><small>© 2025 Mai's page* </small></p>
+    </footer>
+
+    <script src="common/script.js"></script>
+    <script src="scripts/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,241 @@
+@charset "utf-8";
+
+body {
+    font-family: sans-serif;
+    font-size: 18px;
+    color: #2c2c2c;
+    background-color: #c9b7ad;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: auto;
+    background-image: url('../images/tamaboke.jpg'); /* ■全体パララックス背景 */
+    background-size: cover;                 /* ■背景を画面いっぱいに */
+    background-attachment: fixed;          /* ■スクロールに応じてゆっくり動く（パララックス風） */
+    background-position: center top;        /* ■初期位置を中央上に */
+}
+
+/* ●=パソコン　　■=スマホ */
+
+
+
+
+
+
+
+/* トップへ戻るボタンをヘッダーにださせない */
+header {
+    position: relative;
+    z-index: 100;
+}
+
+
+/* ------------------------- 
+● ヘッダ                 
+　------------------------- */
+.topSec {
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+    position: relative;/* ★重ねるために relative */
+    overflow: hidden;/* ★はみ出る花用に hidden */
+    display: flex;
+    transition: background-color 0.5s;
+    background-color: #c9b7ad;
+}
+
+/* ＰＣ用ナビメニュー */
+.topNavi {
+    display: flex;
+    justify-content: space-between;
+    z-index: 10;
+    font-size: 22px;
+    height: 40px;
+    margin: 8% auto 0;
+}
+
+.topNaviMenu {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topNaviMenu li {
+    margin: 0 15px;
+    position: relative;
+}
+
+.topNaviMenu a {
+    text-decoration: none;
+    color: #000;
+}
+
+.topNaviMenu li a {/* 文字ふんわり */
+    position: relative; /* 擬似要素用に位置を相対化 */
+    z-index: 1;         /* 文字より背面に置くため */
+}
+
+.topNaviMenu li a::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;  /* 文字より少し大きく */
+    height: 100%; 
+    background: rgba(255,255,255,0.6); /* ふんわり白 */
+    border-radius: 50%; /* 丸くして雲っぽく */
+    filter: blur(8px);  /* ぼかしてふわっと感 */
+    z-index: -1;        /* 文字より後ろに */
+}
+
+.topNaviMenu li a {/* hoverで浮く＋背景ふんわり白 */
+    display: inline-block; /* transformを効かせるため */
+    transition: transform 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    border-radius: 6px; /* 文字周りを柔らかく */
+}
+
+.topNaviMenu li a:hover {
+    transform: translateY(-3px); /* ふわっと浮く */
+    color: #fff; 
+}
+
+/* ドロップダウン */
+.dropdown-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -10%;
+    /* left: 0; */
+    list-style: none;
+    /* padding: 4px 0;       ふわっと感のため少し余白 */
+    margin: 0;
+    border-radius: 50%;   /* 角を丸く */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 軽い影で浮き上がる */
+    backdrop-filter: blur(2px); /* 背景を少しぼかす */
+    z-index: 5; 
+    box-shadow: none;                      /* 影を消して浮きを軽減 */
+    width: max-content;                    /* 文字幅に合わせる */
+}
+
+.dropdown:hover .dropdown-list {
+    display: block;
+    padding: 6px 12px;                     /* 左右余白を明示して折り返し防止 */
+    color: #000;
+    text-decoration: none;
+    white-space: nowrap;                    /* 文字を折り返さず1行で表示 */
+    font-size: 15px;
+}
+
+.dropdown-list li a {
+    display: block;
+    padding: 6px 18px;
+    color: #000;
+    text-decoration: none;
+}
+
+/* 題名 */
+.titleContainer{
+    width: 372px;
+    height: 70px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.daimei {
+    height: 70px;
+    font-size: 50px;
+    font-weight: bold;
+}
+
+.daimeiSub {
+    font-size: 20px;
+    position: relative; /* 親を基準にする */
+    display: inline-block; /* タイトルに沿って配置できるように */
+}
+
+/* クリック用花画像 */
+.topImg {
+    width: 70px;
+    cursor: pointer;
+    position: absolute; /* 題名に沿って配置 */
+    left: 100%;         /* タイトルの右側 */
+    top: 100%;          
+    transform: translateY(-50%); /* 縦を中央に揃える */
+    /* cursor: pointer; */
+    z-index: 5;         /* 他の要素より前面に */
+    transition: transform 0.3s ease; /* スムーズな動き */
+}
+
+.topImg.animate {/* topImgのクリック揺れアニメーション  */
+    animation: shake1 3s; /* 揺れ時間 */
+}
+
+#topImg:hover {/* hoverで軽く浮く自然な動き */
+    /* transform: translateY(-5px) rotate(-1deg); 軽く浮かせつつ少し傾ける */
+    transform: translateY(calc(-50% - 5px)) rotate(-1deg); /* ▲基準の縦中央位置(-50%)から上に5px浮くように修正 */
+    transition: transform 0.3s ease;
+}
+
+@keyframes shake1 {
+    0% { transform: translateY(-50%) translateX(0px) rotate(0deg); }   /* ▲縦中央位置を維持するため -50% を追加 */
+    25% { transform: translateY(-50%) translateX(-5px) rotate(-5deg); } /* ▲縦中央位置を維持 */
+    50% { transform: translateY(-50%) translateX(5px) rotate(5deg); }   /* ▲縦中央位置を維持 */
+    75% { transform: translateY(-50%) translateX(-5px) rotate(-5deg); } /* ▲縦中央位置を維持 */
+    100% { transform: translateY(-50%) translateX(0px) rotate(0deg); }  /* ▲縦中央位置を維持 */
+}
+
+.petal {/* クリックで花を散らす */
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: floatOut 3s ease-out forwards;
+}
+
+@keyframes floatOut {
+    0% {
+        transform: scale(0.5) translate(0,0) rotate(0deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.2) translate(var(--x), var(--y)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.topImgText {/* topImg右側に「クリックして」文字を表示 */
+    position: absolute;       /* topImgに対して絶対配置 */
+    left: 113%;               /* 右側に配置 */
+    top: 108%;                 /* 縦中央 */
+    transform: translate(10px, -50%); /* 右に少しずらして縦中央 */
+    font-size: 15px;
+    color: #555555;           /* 落ち着いたグレー */
+    pointer-events: none;     /* クリックを邪魔しない */
+    z-index: 130; 
+}
+
+
+.aboutSec {
+    width: 100%;
+    height: auto;
+}
+
+.abautoContainer {
+    width: 700px;
+    padding: 100px 0;
+    line-height: 24px
+}
+
+.sukiKoumoku {
+    font-size: 25px;
+    font-weight: bold;
+    padding: 5px 0;
+}
+
+.sukiSyousai {
+    padding: 8px 0 70px;
+}
